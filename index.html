@@ -211,6 +211,7 @@ nav.scrolled {
   margin: auto;
   position: relative;
   z-index: 1;
+  min-width: 0;
 }
 section { padding: 6rem 0; }
 section + section { border-top: 1px solid var(--border); }
@@ -663,8 +664,9 @@ section + section { border-top: 1px solid var(--border); }
 /* ===================== CASE STUDIES (3-CARD GRID) ===================== */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
+  min-width: 0;
 }
 .project-card {
   background: linear-gradient(160deg, var(--surface), rgba(11,15,24,.98));
@@ -675,6 +677,8 @@ section + section { border-top: 1px solid var(--border); }
   display: flex;
   flex-direction: column;
   height: 100%;
+  min-width: 0;
+  max-width: 100%;
 }
 .project-card:hover { border-color: rgba(91,156,246,.25); transform: translateY(-3px); }
 .project-img {
@@ -967,9 +971,9 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
 
 /* ===================== RESPONSIVE ===================== */
 @media (max-width: 1100px) {
-  .hero-grid,
-  .projects-grid,
+ .hero-grid,
   .caps-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: minmax(0, 1fr); }
   .section-header.split { flex-direction: column; align-items: flex-start; }
 }
 
