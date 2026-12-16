@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#06080d">
 <meta name="author" content="Hitesh Raj Aravind">
-<title>Hitesh Raj Aravind</title>
-<meta name="description" content="Mechanical Design Engineer specialising in CAD, FEA, CFD and simulation-driven engineering. Open to global opportunities.">
-<meta property="og:title" content="Hitesh Raj Aravind">
-<meta property="og:description" content="Mechanical Design Engineer specialising in CAD, FEA, CFD and simulation-driven engineering. Open to global opportunities.">
+<title>Hitesh Raj Aravind — Project Coordination, Operations &amp; Engineering Delivery</title>
+<meta name="description" content="Engineering professional transitioning into project management, project coordination, program coordination, and project operations. Google Project Management Professional Certificate (2026). Targeting Bengaluru roles.">
+<meta property="og:title" content="Hitesh Raj Aravind — Project Coordination, Operations &amp; Engineering Delivery">
+<meta property="og:description" content="Engineering professional with hands-on delivery, stakeholder and vendor coordination, deadline management, and operational problem-solving experience. Google Project Management Professional Certificate (2026).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hiteshraj.in">
 <link rel="icon" href="favicon.ico" type="image/x-icon" sizes="any">
@@ -29,7 +29,6 @@ html {
 }
 img { display:block; max-width:100%; }
 a { text-decoration:none; color:inherit; }
-/* CHANGE 1: default cursor everywhere, no custom cursor */
 *, button { cursor: default; }
 a, button, [role="button"], .btn, .contact-link, .nav-links a, .mobile-menu a, .footer-links a, .software-item { cursor: pointer; }
 
@@ -69,8 +68,6 @@ body {
   position: relative;
 }
 
-/* ===================== NOISE + GRID OVERLAYS ===================== */
-/* CHANGE 3: reduced noise opacity and removed heavy SVG filter — use CSS-only approach for performance */
 body::before {
   content:'';
   position: absolute;
@@ -117,6 +114,7 @@ nav.scrolled {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
 }
 .logo { display: flex; flex-direction: column; gap: 2px; }
 .logo strong { font-size: .95rem; font-weight: 600; letter-spacing: -.02em; }
@@ -127,7 +125,7 @@ nav.scrolled {
   letter-spacing: .12em;
   text-transform: uppercase;
 }
-.nav-links { display: flex; align-items: center; gap: 2rem; }
+.nav-links { display: flex; align-items: center; gap: 1.75rem; }
 .nav-links a {
   font-family: var(--font-mono);
   font-size: .72rem;
@@ -136,6 +134,7 @@ nav.scrolled {
   color: var(--muted);
   transition: color .2s;
   position: relative;
+  white-space: nowrap;
 }
 .nav-links a::after {
   content: '';
@@ -322,7 +321,6 @@ section + section { border-top: 1px solid var(--border); }
   position: relative;
   overflow: hidden;
 }
-/* CHANGE 3: reduced glow sizes and opacity for performance */
 .hero-glow {
   position: absolute;
   width: 600px; height: 600px;
@@ -341,8 +339,8 @@ section + section { border-top: 1px solid var(--border); }
 }
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr .75fr;
-  gap: 5rem;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 4rem;
   align-items: center;
   position: relative;
   z-index: 1;
@@ -375,7 +373,7 @@ section + section { border-top: 1px solid var(--border); }
   50%       { box-shadow: 0 0 0 5px rgba(52,211,153,0); }
 }
 .hero-title {
-  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-size: clamp(3.2rem, 7vw, 6.8rem);
   font-weight: 700;
   line-height: .9;
   letter-spacing: -.06em;
@@ -388,22 +386,44 @@ section + section { border-top: 1px solid var(--border); }
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-/* CHANGE 2: hero description updated to portfolio summary in HTML */
 .hero-desc {
   font-size: 1rem;
   color: var(--muted);
-  max-width: 560px;
+  max-width: 600px;
   line-height: 1.75;
-  margin-bottom: 2rem;
+  margin-bottom: 1.5rem;
 }
 .hero-desc strong { color: var(--text); font-weight: 500; }
 
-/* CHANGE 2: hero tags summary row */
+.hero-roles {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  margin-bottom: 1.75rem;
+  padding: 1rem 1.15rem;
+  border-radius: var(--r-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  max-width: 600px;
+}
+.hero-roles-label {
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.hero-roles-list {
+  font-size: .88rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
 .hero-tags {
   display: flex;
   flex-wrap: wrap;
   gap: .5rem;
-  margin-bottom: 2rem;
+  margin-bottom: 2.2rem;
 }
 .hero-tag {
   font-family: var(--font-mono);
@@ -417,35 +437,8 @@ section + section { border-top: 1px solid var(--border); }
   border-radius: 999px;
 }
 
-.hero-stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 2.2rem;
-}
-.stat-box {
-  padding: 1.1rem;
-  border-radius: var(--r-md);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-.stat-box .num {
-  font-size: 1.9rem;
-  font-weight: 700;
-  letter-spacing: -.06em;
-  line-height: 1;
-  margin-bottom: .3rem;
-}
-.stat-box .lbl {
-  font-family: var(--font-mono);
-  font-size: .65rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
 .hero-buttons { display: flex; gap: .85rem; flex-wrap: wrap; }
 
-/* hero image — CHANGE 8: removed .hero-photo-data and .hero-edu-badge */
 .hero-visual { position: relative; display: flex; justify-content: flex-end; }
 .hero-photo-frame {
   position: relative;
@@ -465,7 +458,6 @@ section + section { border-top: 1px solid var(--border); }
   object-position: center top;
   filter: brightness(.88) contrast(1.04) grayscale(.08);
 }
-/* gradient overlay only — no grid, no text */
 .hero-photo-overlay {
   position: absolute;
   inset: 0;
@@ -476,7 +468,7 @@ section + section { border-top: 1px solid var(--border); }
 /* ===================== ABOUT — 3-COLUMN LAYOUT ===================== */
 .about-grid {
   display: grid;
-  grid-template-columns: 2fr 1.5fr 1.1fr;
+  grid-template-columns: 1.9fr 1.4fr 1.2fr;
   gap: 1.5rem;
   align-items: start;
 }
@@ -657,12 +649,14 @@ section + section { border-top: 1px solid var(--border); }
   .about-bio { grid-column: span 1; }
 }
 
-/* ===================== PROJECTS ===================== */
-/* CHANGE 4: uniform 2x2 grid — all cards identical size, no featured spanning */
+/* ===================== CASE STUDIES & ENGINEERING WORK ===================== */
 .projects-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
+}
+@media (max-width: 1150px) {
+  .projects-grid { grid-template-columns: 1fr 1fr; }
 }
 .project-card {
   background: linear-gradient(160deg, var(--surface), rgba(11,15,24,.98));
@@ -672,13 +666,11 @@ section + section { border-top: 1px solid var(--border); }
   transition: border-color .25s, transform .25s;
   display: flex;
   flex-direction: column;
-  /* CHANGE 4: equal height within grid row */
   height: 100%;
 }
 .project-card:hover { border-color: rgba(91,156,246,.25); transform: translateY(-3px); }
-/* CHANGE 4: removed .project-card.featured grid-row:span 2 — all cards now equal */
 .project-img {
-  height: 160px;
+  height: 150px;
   border-radius: var(--r-md);
   overflow: hidden;
   margin-bottom: 1.2rem;
@@ -689,15 +681,15 @@ section + section { border-top: 1px solid var(--border); }
 .project-img img {
   width: 100%; height: 100%;
   object-fit: cover;
-  filter: brightness(.55) saturate(.8);
+  filter: brightness(.58) saturate(.85);
   transition: filter .3s, transform .3s;
 }
-.project-card:hover .project-img img { filter: brightness(.7) saturate(1); transform: scale(1.03); }
+.project-card:hover .project-img img { filter: brightness(.72) saturate(1); transform: scale(1.03); }
 .project-img::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 40%, rgba(6,8,13,.6));
+  background: linear-gradient(180deg, transparent 40%, rgba(6,8,13,.65));
   pointer-events: none;
 }
 .project-num {
@@ -705,35 +697,35 @@ section + section { border-top: 1px solid var(--border); }
   font-size: .62rem;
   letter-spacing: .15em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: .5rem;
+  color: var(--accent);
+  margin-bottom: .45rem;
 }
 .project-title {
-  font-size: 1.25rem;
+  font-size: 1.18rem;
   font-weight: 700;
-  letter-spacing: -.04em;
-  line-height: 1.1;
-  margin-bottom: .7rem;
+  letter-spacing: -.03em;
+  line-height: 1.2;
+  margin-bottom: .65rem;
 }
 .project-desc {
-  font-size: .88rem;
+  font-size: .86rem;
   color: var(--muted);
   line-height: 1.6;
-  margin-bottom: 1rem;
-  flex: 1;
+  margin-bottom: .9rem;
 }
 ul.project-points {
   display: flex;
   flex-direction: column;
-  gap: .45rem;
+  gap: .4rem;
   margin-bottom: 1.1rem;
   list-style: none;
   padding: 0;
+  flex: 1;
 }
 ul.project-points li {
   display: flex;
   gap: .55rem;
-  font-size: .82rem;
+  font-size: .8rem;
   color: var(--muted);
   align-items: flex-start;
   line-height: 1.5;
@@ -744,26 +736,77 @@ ul.project-points li::before { content: '\2014'; color: var(--accent); flex-shri
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: .7rem;
+  gap: .6rem;
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: .9rem;
   border-top: 1px solid var(--border);
+}
+
+.eng-subblock {
+  margin-top: 3.5rem;
+}
+.eng-subblock-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.eng-subblock-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+.eng-subblock-note {
+  font-family: var(--font-mono);
+  font-size: .65rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.eng-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+@media (max-width: 1100px) {
+  .eng-projects-grid { grid-template-columns: 1fr; }
+}
+.eng-card {
+  background: linear-gradient(160deg, var(--surface), rgba(11,15,24,.98));
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  transition: border-color .25s, transform .25s;
+}
+.eng-card:hover { border-color: rgba(91,156,246,.22); transform: translateY(-2px); }
+.eng-card-title { font-size: 1.05rem; font-weight: 600; letter-spacing: -.02em; }
+.eng-card-meta {
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
 /* ===================== EXPERIENCE ===================== */
 .timeline-wrap { display: flex; flex-direction: column; gap: 0; }
 .timeline-item {
   display: grid;
-  grid-template-columns: 140px 1fr;
+  grid-template-columns: 150px 1fr;
   gap: 0 2.5rem;
   position: relative;
-  padding-bottom: 2rem;
+  padding-bottom: 2.2rem;
 }
 .timeline-item:last-child { padding-bottom: 0; }
 .timeline-item::before {
   content: '';
   position: absolute;
-  left: 148px;
+  left: 158px;
   top: 10px; bottom: 0;
   width: 1px;
   background: linear-gradient(180deg, rgba(91,156,246,.3), transparent);
@@ -771,7 +814,7 @@ ul.project-points li::before { content: '\2014'; color: var(--accent); flex-shri
 .timeline-item:last-child::before { display: none; }
 .timeline-dot {
   position: absolute;
-  left: 143px; top: 7px;
+  left: 153px; top: 7px;
   width: 11px; height: 11px;
   border-radius: 50%;
   background: var(--accent);
@@ -797,11 +840,11 @@ ul.project-points li::before { content: '\2014'; color: var(--accent); flex-shri
   margin-top: .2rem;
 }
 .timeline-content { padding-top: 0; }
-.timeline-role { font-size: 1rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: .15rem; }
+.timeline-role { font-size: 1.05rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: .15rem; }
 .timeline-company {
-  font-size: .83rem;
+  font-size: .85rem;
   color: var(--accent2);
-  margin-bottom: .6rem;
+  margin-bottom: .65rem;
   display: flex;
   align-items: center;
   gap: .5rem;
@@ -813,7 +856,7 @@ ul.project-points li::before { content: '\2014'; color: var(--accent); flex-shri
   color: var(--dim);
   letter-spacing: .06em;
 }
-.timeline-points { display: flex; flex-direction: column; gap: .4rem; list-style: none; padding: 0; }
+.timeline-points { display: flex; flex-direction: column; gap: .42rem; list-style: none; padding: 0; }
 .timeline-points li {
   display: flex;
   gap: .55rem;
@@ -836,7 +879,11 @@ ul.project-points li::before { content: '\2014'; color: var(--accent); flex-shri
   gap: .85rem;
   transition: border-color .2s, background .2s;
 }
-.cert-item:hover { border-color: rgba(91,156,246,.2); background: rgba(91,156,246,.04); }
+.cert-item.featured-cert {
+  border-color: rgba(91,156,246,.32);
+  background: rgba(91,156,246,.06);
+}
+.cert-item:hover { border-color: rgba(91,156,246,.28); background: rgba(91,156,246,.05); }
 .cert-icon {
   width: 34px; height: 34px;
   border-radius: 8px;
@@ -872,244 +919,6 @@ ul.project-points li::before { content: '\2014'; color: var(--accent); flex-shri
 }
 .skill-pill:hover { border-color: rgba(91,156,246,.25); background: rgba(91,156,246,.06); }
 
-/* ===================== LABS ===================== */
-.labs-panel {
-  border-radius: var(--r-lg);
-  background: linear-gradient(135deg, rgba(11,15,24,1) 0%, rgba(6,8,13,1) 100%);
-  border: 1px solid var(--border2);
-  padding: 4rem;
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 4rem;
-  align-items: center;
-}
-/* subtle grid texture */
-.labs-panel::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px);
-  background-size: 32px 32px;
-  pointer-events: none;
-  border-radius: var(--r-lg);
-}
-/* ambient glow top-right */
-.labs-glow {
-  position: absolute;
-  width: 600px; height: 600px;
-  background: radial-gradient(circle, rgba(91,156,246,.07), transparent 60%);
-  top: -200px; right: -100px;
-  pointer-events: none;
-}
-.labs-inner {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 1.4rem;
-}
-.labs-label {
-  font-family: var(--font-mono);
-  font-size: .65rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-}
-.labs-label::before {
-  content: '';
-  width: 20px; height: 1px;
-  background: var(--accent);
-  opacity: .6;
-}
-.labs-title {
-  font-size: clamp(3rem, 6vw, 5.5rem);
-  font-weight: 700;
-  letter-spacing: -.07em;
-  line-height: .9;
-}
-.labs-title a {
-  color: inherit;
-  transition: color .25s ease;
-  display: inline;
-}
-.labs-title a:hover { color: var(--accent2); }
-.labs-title em { font-style: normal; color: var(--accent); }
-.labs-desc {
-  color: var(--muted);
-  line-height: 1.75;
-  font-size: .92rem;
-  max-width: 520px;
-}
-/* mobile button — hidden on desktop */
-.labs-coming { display: none !important; }
-
-/* ── PORTAL ── */
-.labs-portal-wrap {
-  position: relative;
-  z-index: 1;
-  height: 320px;
-}
-.labs-portal {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--r-md);
-  border: 1px solid rgba(91,156,246,.25);
-  background: rgba(91,156,246,.04);
-  position: relative;
-  overflow: hidden;
-  cursor: pointer;
-  transition: border-color .35s ease, background .35s ease, box-shadow .35s ease;
-  text-decoration: none;
-  color: inherit;
-}
-.labs-portal:hover {
-  border-color: rgba(91,156,246,.55);
-  background: rgba(91,156,246,.08);
-  box-shadow: 0 0 48px rgba(91,156,246,.18), inset 0 0 40px rgba(91,156,246,.06);
-}
-/* cursor-following radial glow */
-.labs-portal::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle 140px at var(--mx,50%) var(--my,50%), rgba(91,156,246,.18), transparent 70%);
-  opacity: 0;
-  transition: opacity .3s ease;
-  pointer-events: none;
-  border-radius: var(--r-md);
-}
-.labs-portal:hover::after { opacity: 1; }
-/* animated particle dots */
-.labs-portal-dot {
-  position: absolute;
-  border-radius: 50%;
-  background: var(--accent);
-  pointer-events: none;
-  animation: portal-float linear infinite;
-}
-.labs-portal-dot:nth-child(1) { width:3px; height:3px; left:15%; top:20%; opacity:.5; animation-duration:6s; animation-delay:0s; }
-.labs-portal-dot:nth-child(2) { width:2px; height:2px; right:20%; top:15%; opacity:.35; animation-duration:8s; animation-delay:1s; }
-.labs-portal-dot:nth-child(3) { width:4px; height:4px; left:70%; top:60%; opacity:.4; animation-duration:7s; animation-delay:2s; }
-.labs-portal-dot:nth-child(4) { width:2px; height:2px; left:30%; bottom:20%; opacity:.3; animation-duration:9s; animation-delay:.5s; }
-.labs-portal-dot:nth-child(5) { width:3px; height:3px; right:25%; bottom:30%; opacity:.45; animation-duration:6.5s; animation-delay:1.5s; }
-.labs-portal-dot:nth-child(6) { width:2px; height:2px; left:55%; top:25%; opacity:.3; animation-duration:10s; animation-delay:3s; }
-.labs-portal-dot:nth-child(7) { width:3px; height:3px; left:20%; top:65%; opacity:.4; animation-duration:7.5s; animation-delay:2.5s; }
-@keyframes portal-float {
-  0%   { transform: translateY(0px) translateX(0px) scale(1); opacity: .4; }
-  25%  { transform: translateY(-14px) translateX(6px) scale(1.2); }
-  50%  { transform: translateY(-8px) translateX(-4px) scale(.9); opacity: .7; }
-  75%  { transform: translateY(-20px) translateX(8px) scale(1.1); }
-  100% { transform: translateY(0px) translateX(0px) scale(1); opacity: .4; }
-}
-/* portal inner content */
-.labs-portal-inner {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: .85rem;
-  pointer-events: none;
-}
-.labs-portal-icon {
-  width: 44px; height: 44px;
-  border-radius: 50%;
-  border: 1px solid rgba(91,156,246,.3);
-  background: rgba(91,156,246,.08);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: border-color .3s, background .3s, transform .3s;
-}
-.labs-portal:hover .labs-portal-icon {
-  border-color: rgba(91,156,246,.6);
-  background: rgba(91,156,246,.16);
-  transform: scale(1.1);
-}
-.labs-portal-icon svg {
-  width: 18px; height: 18px;
-  stroke: var(--accent);
-  fill: none;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: stroke .3s;
-}
-.labs-portal:hover .labs-portal-icon svg { stroke: var(--accent2); }
-.labs-portal-text {
-  font-family: var(--font-mono);
-  font-size: .68rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-align: center;
-  line-height: 1.8;
-  transition: color .3s;
-}
-.labs-portal:hover .labs-portal-text { color: var(--accent2); }
-
-/* responsive */
-@media (max-width: 1050px) {
-  .labs-panel {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    padding: 2.5rem 1.5rem;
-  }
-  .labs-portal-wrap { display: none; }
-  .labs-coming {
-    display: inline-flex !important;
-    align-items: center;
-    gap: .6rem;
-    font-family: var(--font-mono);
-    font-size: .72rem;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: rgba(91,156,246,.1);
-    border: 1px solid rgba(91,156,246,.3);
-    padding: .6rem 1.2rem;
-    border-radius: 999px;
-    transition: background .2s, border-color .2s;
-  }
-  .labs-coming::before {
-    content: '';
-    width: 7px; height: 7px;
-    background: var(--accent);
-    border-radius: 50%;
-    flex-shrink: 0;
-    animation: pulse-dot 2s ease-in-out infinite;
-  }
-  .labs-coming:hover {
-    background: rgba(91,156,246,.18);
-    border-color: var(--accent);
-  }
-  @keyframes pulse-dot {
-    0%,100% { opacity: 1; transform: scale(1); }
-    50% { opacity: .5; transform: scale(.7); }
-  }
-}
-.labs-restricted {
-  position: absolute;
-  right: 2rem; bottom: 2rem;
-  font-family: var(--font-mono);
-  font-size: .62rem;
-  letter-spacing: .2em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,.05);
-}
-
 /* ===================== CONTACT ===================== */
 .contact-panel {
   border-radius: var(--r-lg);
@@ -1135,10 +944,10 @@ ul.project-points li::before { content: '\2014'; color: var(--accent); flex-shri
   letter-spacing: -.06em;
   line-height: .92;
   margin: 0 auto 1rem;
-  max-width: 700px;
+  max-width: 760px;
 }
 .contact-desc {
-  max-width: 480px;
+  max-width: 540px;
   margin: 0 auto 2.5rem;
   color: var(--muted);
   font-size: .95rem;
@@ -1216,13 +1025,11 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
   .hero-grid { gap: 3rem; }
   .hero-title { font-size: 3.2rem; }
   .hero-photo-frame { height: 380px; max-width: 100%; }
-  .hero-stats { grid-template-columns: repeat(3,1fr); }
   .timeline-item { grid-template-columns: 1fr; padding-left: 2rem; }
   .timeline-item::before { left: 4px; }
   .timeline-dot { left: -1px; }
   .timeline-date { text-align: left; margin-bottom: .5rem; }
   .timeline-type { text-align: left; }
-  .labs-panel { padding: 2.5rem 1.5rem; }
   .contact-panel { padding: 3rem 1.2rem; }
   section { padding: 4rem 0; }
   .footer-inner { flex-direction: column; align-items: center; text-align: center; }
@@ -1231,7 +1038,6 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
 }
 
 @media (max-width: 480px) {
-  .hero-stats { grid-template-columns: 1fr; gap: .7rem; }
   .contact-links { flex-direction: column; align-items: center; }
   .contact-link { width: 100%; justify-content: center; max-width: 320px; }
   .projects-grid { grid-template-columns: 1fr; }
@@ -1255,7 +1061,6 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
   transition: transform .3s ease, opacity .3s ease, width .3s ease;
   transform-origin: center;
 }
-/* X state when open */
 .burger-icon.open span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
@@ -1290,27 +1095,27 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
 <nav id="navbar" aria-label="Main navigation">
   <div class="nav-inner">
     <div class="logo">
-      <strong></strong>
-      <span></span>
+      <strong>Hitesh Raj Aravind</strong>
+      <span>Project Delivery &amp; Engineering</span>
     </div>
     <div class="nav-links">
       <a href="#about">About</a>
-      <a href="#projects">Projects</a>
+      <a href="#projects">Case Studies</a>
       <a href="#experience">Experience</a>
       <a href="#capabilities">Capabilities</a>
       <a href="#contact" class="nav-cta">Contact</a>
     </div>
     <button class="mobile-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
-  <span class="burger-icon" id="burgerIcon">
-    <span></span><span></span><span></span>
-  </span>
-</button>
+      <span class="burger-icon" id="burgerIcon">
+        <span></span><span></span><span></span>
+      </span>
+    </button>
   </div>
 </nav>
 
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true" aria-label="Mobile navigation">
   <a href="#about">About</a>
-  <a href="#projects">Projects</a>
+  <a href="#projects">Case Studies</a>
   <a href="#experience">Experience</a>
   <a href="#capabilities">Capabilities</a>
   <a href="#contact">Contact</a>
@@ -1324,9 +1129,8 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
   <div class="hero-glow2" aria-hidden="true"></div>
   <div class="container hero-grid">
 
-    <!-- CHANGE 2: Hero rewritten as portfolio summary -->
     <div class="reveal">
-      <div class="hero-status" role="status" aria-label="Availability status">Available for Engineering Roles</div>
+      <div class="hero-status" role="status" aria-label="Availability status">Google PM Certificate (2026) · Bengaluru</div>
 
       <h1 class="hero-title">
         Hitesh Raj<br>
@@ -1334,40 +1138,29 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
       </h1>
 
       <p class="hero-desc">
-        <strong>Mechanical & Automotive Systems Design Engineer</strong><br>
-        I design, analyse, and validate mechanical systems using CAD, FEA, and CFD. From automotive components at Bosch and Essae, to industrial machinery at Koolmill Systems, to academic research at the University of Hertfordshire. I build things that work.
+        <strong>Engineering Professional Transitioning into Project Management</strong><br>
+        Practical experience delivering engineering work, coordinating stakeholders and vendors, managing parallel activities, meeting strict deadlines, and solving operational problems across the UK and India—ready to contribute to project delivery immediately and grow into a Project or Program Manager.
       </p>
 
-      <div class="hero-tags" aria-label="Areas of expertise">
-        <span class="hero-tag">CAD &amp; Product Design</span>
-        <span class="hero-tag">Finite Element Analysis</span>
-        <span class="hero-tag">CFD &amp; Aerodynamics</span>
-        <span class="hero-tag">Automotive Engineering</span>
-        <span class="hero-tag">DFM &amp; Manufacturing</span>
+      <div class="hero-roles" aria-label="Target roles in Bengaluru">
+        <span class="hero-roles-label">Target Roles · Bengaluru</span>
+        <span class="hero-roles-list">Project Coordinator · Junior Project Manager · Associate Project Manager · Program Coordinator · Project Operations</span>
       </div>
-<!--
-      <div class="hero-stats" aria-label="Key results">
-        <div class="stat-box">
-          <div class="num">20%</div>
-          <div class="lbl">Displacement Reduced</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">15%</div>
-          <div class="lbl">Structural Reliability Gain</div>
-        </div>
-        <div class="stat-box">
-          <div class="num">259.5</div>
-          <div class="lbl">MPH CFD Validated</div>
-        </div>
+
+      <div class="hero-tags" aria-label="Core strengths">
+        <span class="hero-tag">Project &amp; Program Coordination</span>
+        <span class="hero-tag">Stakeholder &amp; Vendor Alignment</span>
+        <span class="hero-tag">Deadline &amp; Workflow Execution</span>
+        <span class="hero-tag">Operational Problem-Solving</span>
+        <span class="hero-tag">Engineering Delivery</span>
       </div>
--->
+
       <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <a href="#projects" class="btn btn-primary">View Case Studies</a>
         <a href="#contact" class="btn btn-ghost">Get in Touch</a>
       </div>
     </div>
 
-    <!-- CHANGE 8: removed hero-edu-badge and hero-photo-data — photo with overlay only -->
     <div class="hero-visual reveal">
       <div class="hero-photo-frame">
         <img src="hitesh.png" alt="Hitesh Raj Aravind" class="hero-photo" width="440" height="580">
@@ -1383,63 +1176,63 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
   <div class="container">
     <div class="section-header reveal">
       <div class="label">About</div>
-      <h2 class="section-title">Built on first<br><em>principles&nbsp</em></h2>
+      <h2 class="section-title">Structured execution,<br><em>clear delivery&nbsp</em></h2>
     </div>
     <div class="about-grid">
 
       <!-- BIO COLUMN -->
       <div class="about-bio reveal">
-        <div class="about-bio-label">Who am I?</div>
-        <h3>Mechanical &amp; CAE<br>Engineer</h3>
-        <p>I build mechanical systems that hold up under real load, not just on paper. With an MSc in Automotive Engineering and hands-on experience across industrial machinery, motorsport aerodynamics, and structural analysis. I use simulation and CAD to make engineering decisions that are fast, validated, and manufacturable.</p>
-        <p>Most recently at <strong>Koolmill Systems</strong>, I took a precision rice milling platform from concept to prototype by running FEA, managing tolerances, writing supplier documentation, and presenting to the CTO. Before that, Formula 1 front wings, electric vehicle chassis, and materials research at the <strong>University of Hertfordshire</strong>.</p>
-        <p>I have worked across India and the UK. I operate at the intersection of design and analysis where decisions get made with data, not assumptions.</p>
+        <div class="about-bio-label">Positioning &amp; Background</div>
+        <h3>Bridging Engineering Delivery<br>&amp; Project Coordination</h3>
+        <p>I am an engineering professional transitioning into project management, backed by the <strong>Google Project Management Professional Certificate (2026)</strong> and hands-on delivery experience across industrial hardware, technical education, and fast-paced retail operations.</p>
+        <p>My differentiator is practical execution: coordinating cross-functional teams, electrical specialists, external simulation providers, and manufacturing vendors; tracking multi-cohort schedules and deadlines; and resolving operational bottlenecks with clear documentation and accountability.</p>
+        <p>I am focused on contributing to project delivery immediately in <strong>Project Coordinator, Junior/Associate Project Manager, Program Coordinator, or Project Operations</strong> roles in Bengaluru while continuing to grow toward Project and Program Management.</p>
       </div>
 
-      <!-- TOOLS COLUMN -->
+      <!-- TOOLS & DELIVERY COLUMN -->
       <div class="about-tools reveal">
-        <div class="about-card-title">Software &amp; Tools</div>
+        <div class="about-card-title">Delivery &amp; Engineering Tools</div>
         <div class="software-list">
           <div class="software-item">
-            <div class="software-item-name">CATIA V5</div>
+            <div class="software-item-name">Project Coordination &amp; Tracking</div>
             <div class="software-item-meta">
-              <span class="software-item-desc">3D CAD · FEA · GD&amp;T</span>
-              <a href="#projects" class="software-item-link">Projects 01–03 &#8599;</a>
+              <span class="software-item-desc">Timelines · Stakeholders · Vendors</span>
+              <a href="#experience" class="software-item-link">Experience &#8599;</a>
             </div>
           </div>
           <div class="software-item">
-            <div class="software-item-name">ANSYS Workbench</div>
+            <div class="software-item-name">Canvas LMS &amp; Cohort Operations</div>
             <div class="software-item-meta">
-              <span class="software-item-desc">Structural &amp; thermal FEA</span>
+              <span class="software-item-desc">Progress tracking · Grading · QA</span>
+              <a href="#projects" class="software-item-link">Case Studies &#8599;</a>
+            </div>
+          </div>
+          <div class="software-item">
+            <div class="software-item-name">Store Inventory &amp; Replenishment</div>
+            <div class="software-item-meta">
+              <span class="software-item-desc">Stock checks · Daily workflows</span>
+              <a href="#projects" class="software-item-link">Case Studies &#8599;</a>
+            </div>
+          </div>
+          <div class="software-item">
+            <div class="software-item-name">ANSYS &amp; FEA / CFD</div>
+            <div class="software-item-meta">
+              <span class="software-item-desc">Structural FEA · CFD · Validation</span>
+              <a href="#projects" class="software-item-link">Case Studies &#8599;</a>
+            </div>
+          </div>
+          <div class="software-item">
+            <div class="software-item-name">Autodesk Inventor &amp; Fusion 360</div>
+            <div class="software-item-meta">
+              <span class="software-item-desc">3D CAD · Brackets · Simulation</span>
               <a href="#experience" class="software-item-link">Koolmill &#8599;</a>
             </div>
           </div>
           <div class="software-item">
-            <div class="software-item-name">STAR-CCM+</div>
+            <div class="software-item-name">SOLIDWORKS &amp; Manufacturing Drawings</div>
             <div class="software-item-meta">
-              <span class="software-item-desc">CFD &amp; aerodynamics</span>
-              <a href="#projects" class="software-item-link">Project 02 &#8599;</a>
-            </div>
-          </div>
-          <div class="software-item">
-            <div class="software-item-name">Autodesk Inventor</div>
-            <div class="software-item-meta">
-              <span class="software-item-desc">Mechanical design &amp; assembly</span>
-              <a href="#experience" class="software-item-link">Koolmill &#8599;</a>
-            </div>
-          </div>
-          <div class="software-item">
-            <div class="software-item-name">SOLIDWORKS</div>
-            <div class="software-item-meta">
-              <span class="software-item-desc">Part &amp; assembly modelling</span>
-              <span></span>
-            </div>
-          </div>
-          <div class="software-item">
-            <div class="software-item-name">Fusion 360</div>
-            <div class="software-item-meta">
-              <span class="software-item-desc">Simulation &amp; rapid design</span>
-              <span></span>
+              <span class="software-item-desc">CAD modelling · Supplier specs</span>
+              <a href="#capabilities" class="software-item-link">Capabilities &#8599;</a>
             </div>
           </div>
         </div>
@@ -1451,13 +1244,14 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
         <div class="edu-item">
           <div class="degree">MSc Automotive Engineering</div>
           <div class="school">University of Hertfordshire, UK</div>
-          <div class="year">Oct 2021 — Jan 2023</div>
-          <div class="distinction">Distinction</div>
+          <div class="year">2021 — 2023</div>
+          <div class="distinction">Distinction · GPA 9.04</div>
         </div>
         <div class="edu-item">
-          <div class="degree">B.Tech Mechanical Engineering</div>
-          <div class="school">Alvas Institute of Engineering &amp; Technology, India</div>
-          <div class="year">Jul 2016 — Sep 2020</div>
+          <div class="degree">BTech Mechanical Engineering</div>
+          <div class="school">Visvesvaraya Technological University, India</div>
+          <div class="year">2016 — 2020</div>
+          <div class="distinction">First Class · GPA 7.5</div>
         </div>
       </div>
 
@@ -1465,117 +1259,168 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
   </div>
 </section>
 
-<!-- ==================== PROJECTS ==================== -->
+<!-- ==================== CASE STUDIES & ENGINEERING WORK ==================== -->
 <section id="projects">
   <div class="container">
     <div class="section-header split reveal">
       <div>
-        <div class="label">Projects</div>
-        <h2 class="section-title">Design &amp;<br><em>Engineering work&nbsp</em></h2>
+        <div class="label">Portfolio Case Studies</div>
+        <h2 class="section-title">Delivery &amp;<br><em>case studies&nbsp</em></h2>
       </div>
-      <p class="section-desc"></p>
+      <p class="section-desc">Practical examples of cross-team coordination, deadline execution, operational workflows, and engineering delivery.</p>
     </div>
 
-    <!-- CHANGE 4: all 4 cards in 2x2 uniform grid, no featured spanning -->
     <div class="projects-grid">
 
-      <div class="project-card reveal">
+      <article class="project-card reveal">
         <div class="project-img">
-          <img src="trike.png" alt="Electric Tricycle FEA displacement analysis — CATIA V5" loading="lazy" width="600" height="160">
+          <img src="cfd.png" alt="Koolmill optical-fibre emergency shut-off system and milling platform engineering" loading="lazy" width="600" height="150">
         </div>
-        <div class="project-num">Project 01 · MSc Dissertation</div>
-        <h3 class="project-title">Electric Tricycle Platform</h3>
-        <p class="project-desc">Full design development study from concept to validated CAD & FEA in CATIA V5, mesh independency study, material optimisation, and multi-run structural analysis.</p>
+        <div class="project-num">Case Study 01 · Koolmill</div>
+        <h3 class="project-title">Koolmill: Optical-Fibre Emergency Shut-Off System</h3>
+        <p class="project-desc">Delivered the mechanical emergency shut-off design for the MBS low-power industrial grain milling machine within a five-day deadline.</p>
         <ul class="project-points">
-          <li>Chassis modelled in CATIA V5 to support 3 people under 4500 N combined load</li>
-          <li>Al 6061 selected over Mild Steel and CFRP for optimal weight, cost, and strength</li>
-          <li>FEA optimisation reduced displacement by 20% and principal stress by 30%</li>
-          <li>Frame designed to carry up to 450 kg; Al 6061 assembly kept under 30 kg total weight</li>
-          <li>Fillets of 15 mm and 30 mm radius applied iteratively to redistribute stress concentration points</li>
+          <li>Led mechanical design from concept through manufacture alongside chassis and 3D-printed brackets</li>
+          <li>Coordinated with engineering teams, electrical specialists, FEA providers, and manufacturing vendors</li>
+          <li>Supported pilot testing, quality checks, and customer testing with AB InBev in Belgium</li>
         </ul>
         <div class="project-footer">
           <div class="tags">
-            <span class="tag">FEA</span>
-            <span class="tag">CATIA V5</span>
-            <span class="tag">DFM</span>
+            <span class="tag">5-Day Delivery</span>
+            <span class="tag">Vendor Coordination</span>
+            <span class="tag">MBS Milling</span>
           </div>
-          <a href="reports/electric-tricycle.pdf" class="btn btn-accent" target="_blank" rel="noopener noreferrer">&#128196; Report</a>
+          <a href="#experience" class="btn btn-accent">Role Details &#8594;</a>
         </div>
-      </div>
+      </article>
 
-      <div class="project-card reveal">
+      <article class="project-card reveal">
         <div class="project-img">
-          <img src="cfd.png" alt="F1 Front Wing CFD streamline and velocity analysis — STAR-CCM+" loading="lazy" width="600" height="160">
+          <img src="trike.png" alt="West Herts College engineering learner outcomes and Canvas LMS tracking" loading="lazy" width="600" height="150">
         </div>
-        <div class="project-num">Project 02</div>
-        <h3 class="project-title">F1 Front Wing CFD</h3>
-        <p class="project-desc">Aerodynamic CFD analysis of an F1 front wing at 259.5 mph using STAR-CCM+. Mesh independency study across 7 base sizes with full flow visualisation.</p>
+        <div class="project-num">Case Study 02 · West Herts 1</div>
+        <h3 class="project-title">West Herts 1: Managing Learning Outcomes for 150 Engineering Students</h3>
+        <p class="project-desc">Taught approximately 150 engineering learners at West Herts College while tracking progress, feedback, and outcomes consistently.</p>
         <ul class="project-points">
-          <li>Simulated drag and downforce at race speed; 0.5 m mesh selected as optimal</li>
-          <li>Streamline analysis identified vortex formation behind the nose cone</li>
-          <li>Kappa-Omega turbulence model applied for realistic boundary layer behaviour</li>
-          <li>Symmetry plane used to halve computational domain; results mirrored for full wing analysis</li>
-          <li>Pressure and velocity streamlines revealed high-stress region under nose requiring canard redesign</li>
+          <li>Used Canvas LMS to track learner progress and grades across instructional milestones</li>
+          <li>Managed assignments, feedback, resubmissions, and verification processes</li>
+          <li>Reported an approximately 98% pass rate among learners taught in my subject</li>
         </ul>
         <div class="project-footer">
           <div class="tags">
-            <span class="tag">CFD</span>
-            <span class="tag">STAR-CCM+</span>
-            <span class="tag">Aerodynamics</span>
+            <span class="tag">~150 Learners</span>
+            <span class="tag">Canvas LMS</span>
+            <span class="tag">~98% Pass Rate</span>
           </div>
-          <a href="reports/f1-cfd.pdf" class="btn btn-accent" target="_blank" rel="noopener noreferrer">&#128196; Report</a>
+          <a href="#experience" class="btn btn-accent">Role Details &#8594;</a>
         </div>
-      </div>
+      </article>
 
-      <div class="project-card reveal">
+      <article class="project-card reveal">
         <div class="project-img">
-          <img src="fea.png" alt="Redbull F1 Front Wing finite element analysis — CATIA V5" loading="lazy" width="600" height="160">
+          <img src="fea.png" alt="West Herts College assessment delivery across four parallel engineering cohorts" loading="lazy" width="600" height="150">
         </div>
-        <div class="project-num">Project 03</div>
-        <h3 class="project-title">Redbull F1 Wing FEA</h3>
-        <p class="project-desc">Structural FEA and modal frequency analysis of a Redbull F1 front wing under 2415 N/m&#178; aerodynamic load. 8 materials evaluated.</p>
+        <div class="project-num">Case Study 03 · West Herts 2</div>
+        <h3 class="project-title">West Herts 2: Managing Assessment Delivery Across Four Engineering Cohorts</h3>
+        <p class="project-desc">Coordinated assessment schedules, grading, and team alignment across four parallel engineering cohorts with zero missed deadlines.</p>
         <ul class="project-points">
-          <li>3.5 mm mesh / 0.35 mm sag identified as optimal through independency study</li>
-          <li>Spectra 1000 selected: lowest displacement at 5.75 mm, weight 12.12 kg</li>
-          <li>Frequency analysis conducted across 10 modes for all 8 materials</li>
-          <li>Bulkhead clamped to simulate mounting conditions; downforce load of 2415 N/m&#178; applied to wing surfaces</li>
-          <li>Zylon HM showed lowest displacement but exceeded target weight; Spectra 1000 selected as optimal balance</li>
+          <li>Managed assessment activities across four parallel cohorts simultaneously</li>
+          <li>Completed all marking and grade submissions on schedule with no missed deadlines</li>
+          <li>Coordinated regularly with fellow engineering teachers and quality verification workflows</li>
         </ul>
         <div class="project-footer">
           <div class="tags">
-            <span class="tag">FEA</span>
-            <span class="tag">Modal Analysis</span>
-            <span class="tag">CATIA V5</span>
+            <span class="tag">4 Parallel Cohorts</span>
+            <span class="tag">Zero Missed Deadlines</span>
+            <span class="tag">QA Alignment</span>
           </div>
-          <a href="reports/f1-fea.pdf" class="btn btn-accent" target="_blank" rel="noopener noreferrer">&#128196; Report</a>
+          <a href="#experience" class="btn btn-accent">Role Details &#8594;</a>
         </div>
-      </div>
+      </article>
 
-      <div class="project-card reveal">
+      <article class="project-card reveal">
         <div class="project-img">
-          <img src="alloy.png" alt="Sn-Cu solder alloy casting and microstructure investigation" loading="lazy" width="600" height="160">
+          <img src="alloy.png" alt="TK Maxx busy-day customer and multi-department operations" loading="lazy" width="600" height="150">
         </div>
-        <div class="project-num">Project 04 · B.Tech Final Year</div>
-        <h3 class="project-title">Sn-Cu Alloy Investigation</h3>
-        <p class="project-desc">Materials engineering investigation into how casting mould affects mechanical properties of Sn-0.7wt.%Cu solder alloy across four distinct cooling systems.</p>
+        <div class="project-num">Case Study 04 · TK Maxx 1</div>
+        <h3 class="project-title">TK Maxx 1: Busy-Day Customer Service</h3>
+        <p class="project-desc">Supported customers, checkout operations, and colleagues across multiple departments during high-volume trading periods.</p>
         <ul class="project-points">
-          <li>Copper cooling produced highest UTS at 20 MPa; furnace cooling lowest at 15 MPa</li>
-          <li>SEM and SEM-EDX used to analyse microstructural grain formation and IMC distribution</li>
-          <li>Faster cooling rate produced finer &#946;-Sn grain sizes and Cu&#8326;Sn&#8325; IMC structure</li>
-          <li>Water-cooled system (1.66 &#176;C/s) yielded highest tensile strength; mould-cooled (0.04 &#176;C/s) gave highest elongation</li>
-          <li>XRD and SEM-EDX mapping confirmed two-phase Sn-rich and Cu&#8326;Sn&#8325; intermetallic distribution across all specimens</li>
+          <li>Worked part-time (~40 hours/week) supporting multiple departments during peak trading</li>
+          <li>Assisted customers, managed checkout responsibilities, and collaborated with store colleagues</li>
+          <li>Earned positive feedback from both store managers and customers</li>
         </ul>
         <div class="project-footer">
           <div class="tags">
-            <span class="tag">Materials</span>
-            <span class="tag">SEM Analysis</span>
-            <span class="tag">Microstructure</span>
+            <span class="tag">Customer Operations</span>
+            <span class="tag">Multi-Department</span>
+            <span class="tag">Peak Trading</span>
           </div>
-          <a href="reports/sn-cu-alloy.pdf" class="btn btn-accent" target="_blank" rel="noopener noreferrer">&#128196; Report</a>
+          <a href="#experience" class="btn btn-accent">Role Details &#8594;</a>
         </div>
-      </div>
+      </article>
+
+      <article class="project-card reveal">
+        <div class="project-img">
+          <img src="cfd.png" alt="TK Maxx deliveries, inventory system, and replenishment schedules" loading="lazy" width="600" height="150">
+        </div>
+        <div class="project-num">Case Study 05 · TK Maxx 2</div>
+        <h3 class="project-title">TK Maxx 2: Pallet Deliveries and Stock Replenishment</h3>
+        <p class="project-desc">Handled daily incoming deliveries and stock replenishment schedules reliably using store inventory systems and manager check-ins.</p>
+        <ul class="project-points">
+          <li>Helped process daily deliveries of approximately eight stacked baskets</li>
+          <li>Coordinated stock checks with the store manager and used the store inventory system</li>
+          <li>Consistently met replenishment timelines across busy operating shifts</li>
+        </ul>
+        <div class="project-footer">
+          <div class="tags">
+            <span class="tag">~8 Baskets / Day</span>
+            <span class="tag">Inventory Tracking</span>
+            <span class="tag">Timelines Met</span>
+          </div>
+          <a href="#experience" class="btn btn-accent">Role Details &#8594;</a>
+        </div>
+      </article>
 
     </div>
+
+    <!-- ENGINEERING PROJECTS SUB-BLOCK -->
+    <div class="eng-subblock reveal">
+      <div class="eng-subblock-header">
+        <h3 class="eng-subblock-title">Engineering Projects</h3>
+        <span class="eng-subblock-note">Technical &amp; Academic Engineering Work</span>
+      </div>
+      <div class="eng-projects-grid">
+        <div class="eng-card">
+          <div class="eng-card-meta">Structural &amp; Vehicle Design</div>
+          <div class="eng-card-title">Electric Three-Wheeler Chassis Design and Analysis</div>
+          <p class="project-desc" style="margin-bottom:0">Chassis design and structural simulation workflow for an electric three-wheeler platform.</p>
+          <div class="tags">
+            <span class="tag">Chassis Design</span>
+            <span class="tag">Structural Analysis</span>
+          </div>
+        </div>
+        <div class="eng-card">
+          <div class="eng-card-meta">Aerodynamics &amp; Structural Simulation</div>
+          <div class="eng-card-title">F1 Front Wing Structural Optimisation</div>
+          <p class="project-desc" style="margin-bottom:0">Structural evaluation and optimisation study focused on load response and material selection.</p>
+          <div class="tags">
+            <span class="tag">Structural Optimisation</span>
+            <span class="tag">Simulation</span>
+          </div>
+        </div>
+        <div class="eng-card">
+          <div class="eng-card-meta">Materials &amp; Microstructure</div>
+          <div class="eng-card-title">Sn-Cu Alloy Material Investigation</div>
+          <p class="project-desc" style="margin-bottom:0">Experimental and microstructural investigation of Sn-Cu alloy across cooling conditions.</p>
+          <div class="tags">
+            <span class="tag">Materials</span>
+            <span class="tag">Microstructure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -1584,7 +1429,7 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
   <div class="container">
     <div class="section-header reveal">
       <div class="label">Experience</div>
-      <h2 class="section-title">Professional<br><em>history&nbsp</em></h2>
+      <h2 class="section-title">Professional<br><em>experience&nbsp</em></h2>
     </div>
     <div class="card reveal">
       <div class="timeline-wrap">
@@ -1597,16 +1442,15 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
           </div>
           <div class="timeline-content">
             <div class="timeline-role">Mechanical Design Engineer</div>
-            <div class="timeline-company">Koolmill Systems Limited <span class="timeline-loc">Sheffield, UK · On-site</span></div>
+            <div class="timeline-company">Koolmill Systems Limited <span class="timeline-loc">Sheffield, UK</span></div>
             <ul class="timeline-points">
-              <li>Designed and optimised mechanical sub-systems for the MBS-F1 precision rice milling platform from concept to prototype validation</li>
-              <li>Led modular sub-system development applying DFMA and DFM principles for global deployment configurations</li>
-              <li>Conducted FEA simulations (Inventor, ANSYS Workbench) for stress, thermal behaviour, and fatigue life by enabling 15% improvement in structural reliability</li>
-              <li>Delivered manufacturing-ready designs with full GD&amp;T, tolerance stack-up, BOMs and supplier documentation aligned to BS 8888 and ISO 2768</li>
-              <li>Spearheaded RCA and DFMEA for product failures during field trials, reducing downtime and iteration cycles</li>
-              <li>Supported engineering change control with sourcing, manufacturing, and compliance teams (CE/UKCA)</li>
-              <li>Presented data-backed design proposals to senior leadership including the CTO during formal design reviews</li>
-              <li>Developed assembly documentation and QA checklists for production partner build and inspection</li>
+              <li>Worked on the MBS low-power industrial grain milling machine, leading mechanical design activities from concept through manufacture.</li>
+              <li>Designed machine chassis, 3D-printed brackets, and an optical-fibre emergency shut-off system.</li>
+              <li>Delivered the mechanical emergency shut-off design within a five-day deadline.</li>
+              <li>Coordinated with engineering teams, electrical specialists, third-party FEA providers, and manufacturing vendors.</li>
+              <li>Performed structural FEA and CFD, and reduced pre-shipment machine wobble and vibration by approximately 20%.</li>
+              <li>Conducted pilot testing and used test results to inform production design.</li>
+              <li>Prepared manufacturing drawings, coordinated suppliers, conducted quality checks, and supported customer testing with AB InBev in Belgium.</li>
             </ul>
           </div>
         </div>
@@ -1619,11 +1463,14 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
           </div>
           <div class="timeline-content">
             <div class="timeline-role">Mechanical Engineering Lecturer</div>
-            <div class="timeline-company">West Herts College <span class="timeline-loc">Watford, UK · On-site</span></div>
+            <div class="timeline-company">West Herts College <span class="timeline-loc">Watford, UK</span></div>
             <ul class="timeline-points">
-              <li>Delivered applied mechanical engineering instruction aligned with BTEC curriculum which included design fundamentals, thermodynamics, fluid mechanics</li>
-              <li>Designed CAD-based demonstrations and lab exercises connecting theory to real-world mechanical systems</li>
-              <li>Prepared structured learning material and supported student problem-solving and technical reasoning</li>
+              <li>Taught approximately 150 engineering learners and managed assessment activities across four parallel cohorts.</li>
+              <li>Completed all marking and grade submissions within deadlines, with no missed deadlines.</li>
+              <li>Coordinated regularly with other engineering teachers to maintain consistent delivery.</li>
+              <li>Used Canvas LMS to track learner progress and grades.</li>
+              <li>Managed assignments, feedback, resubmissions, and verification processes.</li>
+              <li>Reported an approximately 98% pass rate among learners taught in my subject.</li>
             </ul>
           </div>
         </div>
@@ -1632,83 +1479,17 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
           <div class="timeline-dot" aria-hidden="true"></div>
           <div>
             <div class="timeline-date">Sep 2023<br>Nov 2023</div>
-            <div class="timeline-type">Part-time · 3 mo</div>
+            <div class="timeline-type">Part-time · ~40 hrs/wk</div>
           </div>
           <div class="timeline-content">
-            <div class="timeline-role">Retail Associate</div>
-            <div class="timeline-company">TK Maxx <span class="timeline-loc">Hatfield, UK · On-site</span></div>
+            <div class="timeline-role">Retail Assistant</div>
+            <div class="timeline-company">TK Maxx <span class="timeline-loc">UK</span></div>
             <ul class="timeline-points">
-              <li>Worked part-time after completing MSc studies while actively seeking a full-time engineering role</li>
-              <li>Operated within defined procedures and process standards in a fast-paced customer facing environment</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div>
-            <div class="timeline-date">Jul 2023<br>Aug 2023</div>
-            <div class="timeline-type">Contract · 2 mo</div>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-role">Engineering Tutor</div>
-            <div class="timeline-company">Oxford International College<span class="timeline-loc">Oxford, UK · On-site</span></div>
-            <ul class="timeline-points">
-              <li>Delivered structured engineering instruction at Bucksmore Education's Oxford centre in a high-responsibility academic environment</li>
-              <li>Taught and mentored students from over 8 countries, adapting explanations to varied educational backgrounds</li>
-              <li>Operated within strict safeguarding, quality, and compliance frameworks</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div>
-            <div class="timeline-date">Jan 2022<br>Jul 2023</div>
-            <div class="timeline-type">Part-time · 1 yr 7 mo</div>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-role">Personal Shopper</div>
-            <div class="timeline-company">Ocado Group <span class="timeline-loc">Hatfield, UK · On-site</span></div>
-            <ul class="timeline-points">
-              <li>Worked in a high-throughput, quality-driven fulfilment environment during MSc studies</li>
-              <li>Maintained attention to detail and operational discipline under time pressure</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div>
-            <div class="timeline-date">Jan 2020<br>Mar 2020</div>
-            <div class="timeline-type">Internship · 3 mo</div>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-role">Mechanical Design Intern</div>
-            <div class="timeline-company">Essae Digitronics <span class="timeline-loc">Bengaluru, India</span></div>
-            <ul class="timeline-points">
-              <li>Created automotive components (gears, wheel bearings, flanges, shafts) in CATIA V5 following OEM specs and ISO TS 16949 standards</li>
-              <li>Identified process anomalies to improve machining efficiency</li>
-              <li>Led cross-functional team in Root Cause Analysis using the 8D method to reduce design failure points</li>
-              <li>Conducted Kaizen events enhancing productivity across 150+ employees</li>
-              <li>Developed Bills of Materials and established ISO TS 16949 quality standards within the design department</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="timeline-item">
-          <div class="timeline-dot" aria-hidden="true"></div>
-          <div>
-            <div class="timeline-date">Jan 2019<br>Feb 2019</div>
-            <div class="timeline-type">Internship · 2 mo</div>
-          </div>
-          <div class="timeline-content">
-            <div class="timeline-role">Mechanical Engineering Intern</div>
-            <div class="timeline-company">Bosch India <span class="timeline-loc">Bengaluru, India · On-site</span></div>
-            <ul class="timeline-points">
-              <li>Evaluated manual assembly stations for in-line diesel injection pumps aligned to ISO 13948-1:2015 standards</li>
-              <li>Analysed daily production times to identify most efficient assembly design with minimal defects</li>
-              <li>Collaborated with error handling specialists to reduce assembly time and improve production quality control</li>
+              <li>Worked part-time, approximately 40 hours per week, supporting multiple departments during busy trading periods.</li>
+              <li>Assisted customers, managed checkout responsibilities, and supported colleagues.</li>
+              <li>Helped process daily deliveries of approximately eight stacked baskets.</li>
+              <li>Coordinated stock checks with the store manager and used the store inventory system, consistently meeting replenishment timelines.</li>
+              <li>Received positive feedback from managers and customers.</li>
             </ul>
           </div>
         </div>
@@ -1724,95 +1505,88 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
     <div class="section-header split reveal">
       <div>
         <div class="label">Capabilities</div>
-        <h2 class="section-title">Certifications &amp;<br><em>technical skills&nbsp</em></h2>
+        <h2 class="section-title">Certifications &amp;<br><em>core skills&nbsp</em></h2>
       </div>
-      <p class="section-desc">Engineering certifications, simulation workflows, CAD systems, and product development methodologies.</p>
+      <p class="section-desc">Project management certification, engineering simulation credentials, and cross-functional execution strengths.</p>
     </div>
     <div class="caps-grid">
 
       <div class="card reveal">
         <div class="about-card-title">Certifications</div>
         <div style="display:flex;flex-direction:column;gap:.7rem">
+          <div class="cert-item featured-cert">
+            <div class="cert-icon" aria-hidden="true">&#10003;</div>
+            <div>
+              <div class="cert-name">Google Project Management Professional Certificate</div>
+              <div class="cert-issuer">2026 · Project Planning, Execution &amp; Stakeholder Coordination</div>
+            </div>
+          </div>
           <div class="cert-item">
             <div class="cert-icon" aria-hidden="true">&#128300;</div>
             <div>
               <div class="cert-name">Innovate with ANSYS Simulation Tools</div>
-              <div class="cert-issuer">Coursera · Jan 2026 · ID: N0QGNKOEUS8J</div>
-            </div>
-          </div>
-          <div class="cert-item">
-            <div class="cert-icon" aria-hidden="true">&#128297;</div>
-            <div>
-              <div class="cert-name">FEM - Linear, Nonlinear Analysis &amp; Post-Processing</div>
-              <div class="cert-issuer">Coursera · Jan 2026 · ID: UAI0FI25STKC</div>
+              <div class="cert-issuer">2026</div>
             </div>
           </div>
           <div class="cert-item">
             <div class="cert-icon" aria-hidden="true">&#128208;</div>
             <div>
               <div class="cert-name">FEA Convergence and Mesh Independence</div>
-              <div class="cert-issuer">Coursera · Jan 2026 · ID: 5B37KWA4569E</div>
+              <div class="cert-issuer">2026</div>
+            </div>
+          </div>
+          <div class="cert-item">
+            <div class="cert-icon" aria-hidden="true">&#128297;</div>
+            <div>
+              <div class="cert-name">FEM: Linear, Nonlinear Analysis and Post-Processing</div>
+              <div class="cert-issuer">2026</div>
             </div>
           </div>
           <div class="cert-item">
             <div class="cert-icon" aria-hidden="true">&#9881;&#65039;</div>
             <div>
-              <div class="cert-name">Simulation Analysis with Autodesk Fusion 360</div>
-              <div class="cert-issuer">Coursera · May 2021</div>
+              <div class="cert-name">Autodesk Fusion 360 Simulation Analysis</div>
+              <div class="cert-issuer">2021</div>
             </div>
           </div>
           <div class="cert-item">
             <div class="cert-icon" aria-hidden="true">&#128295;</div>
             <div>
               <div class="cert-name">SOLIDWORKS</div>
-              <div class="cert-issuer">Udemy · Apr 2021 · ID: UC-a74ba7a8</div>
+              <div class="cert-issuer">2021</div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="card reveal">
-        <div class="about-card-title">Technical Skills</div>
+        <div class="about-card-title">Skills &amp; Delivery Strengths</div>
         <div class="skill-group">
-          <div class="skill-group-title">CAD &amp; Modelling</div>
+          <div class="skill-group-title">Project Management &amp; Operations</div>
           <div class="skill-pills">
-            <span class="skill-pill">CATIA V5</span>
-            <span class="skill-pill">Autodesk Inventor</span>
-            <span class="skill-pill">SOLIDWORKS</span>
-            <span class="skill-pill">Fusion 360</span>
-            <span class="skill-pill">GD&amp;T</span>
+            <span class="skill-pill">Project Coordination</span>
+            <span class="skill-pill">Stakeholder Communication</span>
+            <span class="skill-pill">Vendor &amp; Supplier Coordination</span>
+            <span class="skill-pill">Deadline &amp; Schedule Management</span>
+            <span class="skill-pill">Parallel Cohort / Workstream Tracking</span>
+            <span class="skill-pill">Operational Problem-Solving</span>
+            <span class="skill-pill">Canvas LMS</span>
+            <span class="skill-pill">Inventory &amp; Replenishment Tracking</span>
           </div>
         </div>
         <div class="skill-group">
-          <div class="skill-group-title">Analysis &amp; Simulation</div>
+          <div class="skill-group-title">Engineering &amp; Simulation</div>
           <div class="skill-pills">
-            <span class="skill-pill">FEA (Structural)</span>
+            <span class="skill-pill">Concept-to-Manufacture Delivery</span>
+            <span class="skill-pill">Manufacturing Drawings</span>
+            <span class="skill-pill">Pilot &amp; Customer Testing</span>
+            <span class="skill-pill">Quality Checks</span>
+            <span class="skill-pill">Structural FEA</span>
             <span class="skill-pill">CFD</span>
-            <span class="skill-pill">ANSYS Workbench</span>
-            <span class="skill-pill">STAR-CCM+</span>
-            <span class="skill-pill">Modal Analysis</span>
-            <span class="skill-pill">Mesh Independency</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">Engineering Methodology</div>
-          <div class="skill-pills">
-            <span class="skill-pill">DFM / DFA</span>
-            <span class="skill-pill">DFMEA</span>
-            <span class="skill-pill">RCA / 8D</span>
-            <span class="skill-pill">Tolerance Stack-Up</span>
-            <span class="skill-pill">BOM Development</span>
-            <span class="skill-pill">Kaizen</span>
-            <span class="skill-pill">CE/UKCA Compliance</span>
-          </div>
-        </div>
-        <div class="skill-group">
-          <div class="skill-group-title">Standards</div>
-          <div class="skill-pills">
-            <span class="skill-pill">BS 8888</span>
-            <span class="skill-pill">ISO 2768</span>
-            <span class="skill-pill">ISO TS 16949</span>
-            <span class="skill-pill">ISO 13948-1</span>
+            <span class="skill-pill">ANSYS</span>
+            <span class="skill-pill">Autodesk Inventor</span>
+            <span class="skill-pill">Fusion 360</span>
+            <span class="skill-pill">SOLIDWORKS</span>
           </div>
         </div>
       </div>
@@ -1828,8 +1602,8 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
       <div class="contact-glow" aria-hidden="true"></div>
       <div class="contact-inner">
         <div class="label" style="justify-content:center;margin-bottom:1rem">Contact</div>
-        <h2 class="contact-title">Open to engineering opportunities&nbsp</h2>
-        <p class="contact-desc">Available for mechanical engineering, CAE, simulation engineering, product development and automotive engineering roles in India and internationally.</p>
+        <h2 class="contact-title">Open to Bengaluru PM, coordination &amp; operations roles&nbsp</h2>
+        <p class="contact-desc">Targeting Project Coordinator, Junior Project Manager, Associate Project Manager, Program Coordinator, and Project Operations opportunities in Bengaluru.</p>
         <div class="contact-links">
           <a href="mailto:hitesh_raj@outlook.com" class="contact-link">
             <span class="link-icon" aria-hidden="true">&#9993;</span>
@@ -1844,7 +1618,7 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
             LinkedIn Profile
           </a>
         </div>
-        <p class="contact-note">&#128205; Bengaluru, India · Available for global remote &amp; relocation opportunities</p>
+        <p class="contact-note">&#128205; Bengaluru, India · hiteshraj.in</p>
       </div>
     </div>
   </div>
@@ -1857,8 +1631,9 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
     <div class="footer-inner">
       <p class="footer-copy">&copy; 2026 Hitesh Raj Aravind — All rights reserved</p>
       <div class="footer-links">
-        <a href="#">Top</a>
-        <a href="#projects">Projects</a>
+        <a href="#hero">Top</a>
+        <a href="#projects">Case Studies</a>
+        <a href="#experience">Experience</a>
         <a href="https://www.linkedin.com/in/hitesh-raj/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
@@ -1868,18 +1643,6 @@ footer { padding: 2rem 0; border-top: 1px solid var(--border); }
 <!-- ==================== SCRIPTS ==================== -->
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-
-  // ---- PORTAL INTERACTIVE EFFECT ----
-  const portal = document.getElementById('labsPortal');
-  if (portal) {
-    portal.addEventListener('mousemove', (e) => {
-      const rect = portal.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width * 100).toFixed(1);
-      const y = ((e.clientY - rect.top) / rect.height * 100).toFixed(1);
-      portal.style.setProperty('--mx', x + '%');
-      portal.style.setProperty('--my', y + '%');
-    });
-  }
 
   // ---- NAVBAR + PROGRESS ----
   const navbar      = document.getElementById('navbar');
@@ -1898,23 +1661,26 @@ document.addEventListener('DOMContentLoaded', () => {
   // ---- MOBILE MENU ----
   const menuBtn    = document.getElementById('menuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
-
   const burgerIcon = document.getElementById('burgerIcon');
+  let closeTimer   = null;
 
   function openMenu() {
-    mobileMenu.classList.add('open');
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
     mobileMenu.style.display = 'flex';
+    requestAnimationFrame(() => {
+      mobileMenu.classList.add('open');
+    });
     menuBtn.setAttribute('aria-expanded', 'true');
     mobileMenu.setAttribute('aria-hidden', 'false');
     if (burgerIcon) burgerIcon.classList.add('open');
   }
+
   function closeMenu() {
     mobileMenu.classList.remove('open');
     menuBtn.setAttribute('aria-expanded', 'false');
     mobileMenu.setAttribute('aria-hidden', 'true');
     if (burgerIcon) burgerIcon.classList.remove('open');
-    // hide after transition completes
-    setTimeout(() => {
+    closeTimer = setTimeout(() => {
       if (!mobileMenu.classList.contains('open')) mobileMenu.style.display = 'none';
     }, 300);
   }
@@ -1935,7 +1701,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---- ACTIVE NAV ----
   const sections = document.querySelectorAll('section[id]');
-  const navLinks  = document.querySelectorAll('.nav-links a');
+  const navLinks  = document.querySelectorAll('.nav-links a[href^="#"]');
   const navObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1949,7 +1715,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
 });
 
-// CHANGE 3: GSAP animations simplified — shorter duration, no parallax on glows (reduces repaints)
 window.addEventListener('load', () => {
   if (!window.gsap || !window.ScrollTrigger) {
     document.querySelectorAll('.reveal').forEach(el => {
@@ -1978,7 +1743,6 @@ window.addEventListener('load', () => {
       }
     );
   });
-  // CHANGE 3: removed hero-glow parallax — eliminates unnecessary paint on scroll
 });
 </script>
 </body>
